@@ -6,12 +6,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using global::DAapi.Data;
 using global::DAapi.Entities;
+using Microsoft.AspNetCore.Authorization;
 
 namespace DAapi.Controllers
 {
-    [ApiController]
-    [Route("api/[controller]")]
-    public class UsersController : ControllerBase
+    [Authorize]
+    public class UsersController : BaseApiController
     {
         private readonly DataContext _context;
 
@@ -19,7 +19,7 @@ namespace DAapi.Controllers
         {
             _context = context;
         }
-
+[AllowAnonymous]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<AppUser>>> GetUsers()
         {
